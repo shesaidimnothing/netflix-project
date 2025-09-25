@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Démonstration</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            min-height: 100vh;
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .demo-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+        
+        .demo-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .demo-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .demo-section h2 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .demo-section p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .demo-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .demo-link {
+            display: block;
+            padding: 1.5rem;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .demo-link:hover {
+            background: var(--primary-red);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .demo-link h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .demo-link p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            padding: 1.5rem;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-red);
+        }
+        
+        .feature-card h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-tag {
+            background: var(--primary-red);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1 class="demo-title">🎬 StreamFlix</h1>
+            <p class="demo-subtitle">Plateforme de Streaming Moderne - Démonstration Complète</p>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🚀 Fonctionnalités Principales</h2>
+            <p>StreamFlix est une plateforme de streaming moderne inspirée de Netflix, développée avec les technologies web les plus avancées. Découvrez toutes les fonctionnalités implémentées :</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🎨 Design Moderne</h3>
+                    <p>Interface fidèle à Netflix avec animations fluides et design responsive mobile-first.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🌈 Système de Thèmes</h3>
+                    <p>3 thèmes disponibles : Sombre, Clair, et Cinéma/Sépia avec transitions fluides.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🎭 Animations 3D</h3>
+                    <p>Cartes de films avec rotation 3D, parallax multi-couches et effets de hover avancés.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>📱 Responsive Design</h3>
+                    <p>5 breakpoints avec typography responsive et images optimisées pour tous les écrans.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🎬 Pages de Détail</h3>
+                    <p>Pages complètes pour chaque film/série avec cast, synopsis et contenu similaire.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔍 Navigation Intelligente</h3>
+                    <p>Header sticky, recherche intégrée et navigation par sections avec indicateurs actifs.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🛠️ Technologies Utilisées</h2>
+            <p>Le projet utilise les dernières technologies web et concepts CSS avancés :</p>
+            
+            <div class="tech-stack">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript ES6+</span>
+                <span class="tech-tag">CSS Grid</span>
+                <span class="tech-tag">Flexbox</span>
+                <span class="tech-tag">CSS Variables</span>
+                <span class="tech-tag">Transform 3D</span>
+                <span class="tech-tag">Backdrop Filter</span>
+                <span class="tech-tag">Media Queries</span>
+                <span class="tech-tag">Animations CSS</span>
+                <span class="tech-tag">LocalStorage</span>
+                <span class="tech-tag">Intersection Observer</span>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>📁 Structure du Projet</h2>
+            <p>Le projet est organisé de manière modulaire avec des fichiers séparés pour chaque fonctionnalité :</p>
+            <ul style="color: var(--text-secondary); line-height: 1.8;">
+                <li><strong>index.html</strong> - Page d'accueil principale</li>
+                <li><strong>movie-detail.html</strong> - Pages de détail des films/séries</li>
+                <li><strong>styles.css</strong> - Styles principaux avec variables CSS</li>
+                <li><strong>movie-detail.css</strong> - Styles spécifiques aux pages de détail</li>
+                <li><strong>script.js</strong> - JavaScript principal pour les interactions</li>
+                <li><strong>movie-detail.js</strong> - JavaScript pour les pages de détail</li>
+                <li><strong>data.js</strong> - Base de données des films et séries</li>
+            </ul>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🎯 Défis Bonus Implémentés</h2>
+            <p>Tous les défis bonus ont été implémentés avec succès :</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>✅ Défi 1 - Système de Thèmes</h3>
+                    <p>3 thèmes complets avec variables CSS en cascade et sauvegarde localStorage.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>✅ Défi 2 - Navigation Adaptive</h3>
+                    <p>Header sticky, menu responsive et navigation par sections intelligente.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>✅ Défi 3 - Animations Avancées</h3>
+                    <p>Parallax multi-couches, cartes 3D et animations staggered.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>✅ Défi 5 - Responsive Expert</h3>
+                    <p>5 breakpoints, typography responsive et images optimisées.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🔗 Navigation</h2>
+            <p>Explorez toutes les fonctionnalités de StreamFlix :</p>
+            
+            <div class="demo-links">
+                <a href="home.html" class="demo-link">
+                    <h3>🏠 Page d'Accueil</h3>
+                    <p>Découvrez la page principale avec hero section, grilles de films et navigation complète.</p>
+                </a>
+                
+                <a href="nouveautes.html" class="demo-link">
+                    <h3>🆕 Page Nouveautés</h3>
+                    <p>Explorez les derniers films et séries ajoutés, organisés par catégories et dates.</p>
+                </a>
+                
+                <a href="ma-liste.html" class="demo-link">
+                    <h3>📋 Page Ma Liste</h3>
+                    <p>Gérez vos films et séries sauvegardés avec filtres, tri et actions en lot.</p>
+                </a>
+                
+                <a href="movie-detail.html?id=1" class="demo-link">
+                    <h3>🎬 Page de Détail - Stranger Things</h3>
+                    <p>Exemple de page de détail pour une série avec épisodes et interface Netflix.</p>
+                </a>
+                
+                <a href="movie-detail.html?id=7" class="demo-link">
+                    <h3>🎬 Page de Détail - Red Notice</h3>
+                    <p>Exemple de page de détail pour un film avec cast et synopsis complets.</p>
+                </a>
+                
+                <a href="movie-detail.html?id=13" class="demo-link">
+                    <h3>🎬 Page de Détail - Squid Game</h3>
+                    <p>Exemple de page de détail pour une série populaire avec contenu similaire.</p>
+                </a>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🎮 Instructions d'Utilisation</h2>
+            <ol style="color: var(--text-secondary); line-height: 1.8;">
+                <li><strong>Navigation :</strong> Utilisez le menu principal pour naviguer entre les sections</li>
+                <li><strong>Thèmes :</strong> Cliquez sur les icônes de thème dans le header pour changer l'apparence</li>
+                <li><strong>Films :</strong> Cliquez sur une carte de film pour voir les détails complets</li>
+                <li><strong>Lecture :</strong> Cliquez sur le bouton play pour lancer la lecture rapide</li>
+                <li><strong>Ma Liste :</strong> Ajoutez des films à votre liste personnalisée</li>
+                <li><strong>Recherche :</strong> Utilisez l'icône de recherche pour filtrer le contenu</li>
+                <li><strong>Responsive :</strong> Testez sur différentes tailles d'écran</li>
+            </ol>
+        </div>
+        
+        <div class="demo-section">
+            <h2>📊 Données Utilisées</h2>
+            <p>Le projet utilise de vraies données de films et séries populaires :</p>
+            <ul style="color: var(--text-secondary); line-height: 1.8;">
+                <li><strong>18 contenus</strong> au total (6 tendances, 6 films, 6 séries)</li>
+                <li><strong>Images haute qualité</strong> d'Unsplash</li>
+                <li><strong>Vidéos de démonstration</strong> de Google Cloud Storage</li>
+                <li><strong>Descriptions complètes</strong> avec cast, réalisateur et synopsis</li>
+                <li><strong>Genres variés</strong> : Action, Drame, Science-fiction, etc.</li>
+                <li><strong>Notes et durées</strong> réalistes</li>
+            </ul>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🌟 Fonctionnalités Avancées</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🎨 Animations CSS</h3>
+                    <p>Plus de 15 animations différentes : fadeIn, slideIn, rotate3d, glow, etc.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>📱 Mobile-First</h3>
+                    <p>Design optimisé pour mobile avec breakpoints progressifs.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>♿ Accessibilité</h3>
+                    <p>Support clavier, focus styles et reduced motion.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>⚡ Performance</h3>
+                    <p>Lazy loading, animations GPU-accelerated et code optimisé.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: var(--bg-tertiary); border-radius: 12px;">
+            <h2 style="color: var(--primary-red); margin-bottom: 1rem;">🎉 Prêt à Explorer ?</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Découvrez toutes les fonctionnalités de StreamFlix en cliquant sur les liens ci-dessus !</p>
+            <a href="index.html" class="btn btn--primary btn--large" style="text-decoration: none;">
+                🚀 Commencer l'Exploration
+            </a>
+        </div>
+    </div>
+    
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

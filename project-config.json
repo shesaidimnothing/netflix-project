@@ -1,0 +1,35 @@
+{
+  "project": {
+    "name": "StreamFlix",
+    "version": "2.0.0",
+    "description": "Plateforme de streaming moderne inspirée de Netflix",
+    "author": "StreamFlix Team",
+    "license": "MIT",
+    "year": "2024"
+  },
+  "structure": {
+    "pages": "pages/",
+    "styles": "css/",
+    "scripts": "js/",
+    "assets": "assets/",
+    "images": "images/"
+  },
+  "features": {
+    "themes": ["dark", "light", "cinema"],
+    "responsive": true,
+    "netflix_style": true,
+    "preview_on_click": true,
+    "my_list": true,
+    "notifications": true
+  },
+  "technologies": {
+    "html": "5",
+    "css": "3",
+    "javascript": "ES6+",
+    "storage": "localStorage"
+  },
+  "server": {
+    "port": 8000,
+    "command": "python3 -m http.server"
+  }
+}

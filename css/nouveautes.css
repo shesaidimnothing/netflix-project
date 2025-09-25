@@ -1,0 +1,337 @@
+/* ========================================
+   STREAMFLIX - PAGE NOUVEAUTÉS
+   ======================================== */
+
+/* ========================================
+   HERO SECTION NOUVEAUTÉS
+   ======================================== */
+
+.nouveautes-hero {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+  padding: var(--spacing-4xl) 0 var(--spacing-2xl);
+  margin-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.nouveautes-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(229, 9, 20, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 113, 235, 0.1) 0%, transparent 50%);
+  z-index: 0;
+}
+
+.nouveautes-hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.nouveautes-hero__title {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  animation: fadeInUp 1s ease-out;
+}
+
+.nouveautes-hero__subtitle {
+  font-size: var(--font-size-xl);
+  color: var(--text-secondary);
+  margin-bottom: 0;
+  animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+
+.nouveautes-main {
+  padding: var(--spacing-2xl) 0 var(--spacing-4xl);
+  background: var(--bg-primary);
+}
+
+.nouveautes-section {
+  margin-bottom: var(--spacing-1xl);
+}
+
+.nouveautes-section .section__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+  padding-left: var(--spacing-lg);
+}
+
+.nouveautes-section .section__title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 30px;
+  background: var(--primary-red);
+  border-radius: 2px;
+}
+
+/* ========================================
+   CARTES NOUVEAUTÉS
+   ======================================== */
+
+.nouveautes-card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  position: relative;
+  animation: fadeInUp 0.6s ease-out;
+  animation-fill-mode: both;
+  border: 1px solid var(--border-color);
+}
+
+.nouveautes-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-2xl);
+  z-index: 10;
+  border-color: var(--primary-red);
+}
+
+.nouveautes-card__image {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+}
+
+.nouveautes-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.nouveautes-card:hover .nouveautes-card__image img {
+  transform: scale(1.1);
+}
+
+.nouveautes-card__badge {
+  position: absolute;
+  top: var(--spacing-sm);
+  left: var(--spacing-sm);
+  background: var(--primary-red);
+  color: var(--text-primary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+
+.nouveautes-card__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all var(--transition-normal);
+}
+
+.nouveautes-card:hover .nouveautes-card__overlay {
+  opacity: 1;
+}
+
+.nouveautes-play-btn {
+  background: var(--primary-red);
+  border: none;
+  border-radius: var(--border-radius-full);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+  transform: scale(0.8);
+}
+
+.nouveautes-card:hover .nouveautes-play-btn {
+  transform: scale(1);
+}
+
+.nouveautes-play-btn:hover {
+  background: var(--primary-red-dark);
+  transform: scale(1.1);
+}
+
+.nouveautes-card__info {
+  padding: var(--spacing-md);
+}
+
+.nouveautes-card__title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+  line-height: var(--line-height-tight);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nouveautes-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.nouveautes-card__rating {
+  color: var(--accent-gold);
+  font-weight: var(--font-weight-semibold);
+}
+
+.nouveautes-card__year {
+  color: var(--text-muted);
+}
+
+.nouveautes-card__genres {
+  display: flex;
+  gap: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
+.nouveautes-genre-tag {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  padding: 2px var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nouveautes-card__date {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--text-primary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  z-index: 2;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+  .nouveautes-hero__title {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .nouveautes-hero__subtitle {
+    font-size: var(--font-size-lg);
+  }
+  
+  .nouveautes-section .section__title {
+    font-size: var(--font-size-xl);
+    padding-left: var(--spacing-md);
+  }
+  
+  .nouveautes-section .section__title::before {
+    width: 3px;
+    height: 25px;
+  }
+}
+
+@media (max-width: 576px) {
+  .nouveautes-hero {
+    padding: var(--spacing-2xl) 0 var(--spacing-lg);
+  }
+  
+  .nouveautes-hero__title {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .nouveautes-hero__subtitle {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* ========================================
+   ANIMATIONS SPÉCIFIQUES
+   ======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Délais d'animation pour les cartes */
+.nouveautes-card:nth-child(1) { animation-delay: 0.1s; }
+.nouveautes-card:nth-child(2) { animation-delay: 0.2s; }
+.nouveautes-card:nth-child(3) { animation-delay: 0.3s; }
+.nouveautes-card:nth-child(4) { animation-delay: 0.4s; }
+.nouveautes-card:nth-child(5) { animation-delay: 0.5s; }
+.nouveautes-card:nth-child(6) { animation-delay: 0.6s; }
+.nouveautes-card:nth-child(7) { animation-delay: 0.7s; }
+.nouveautes-card:nth-child(8) { animation-delay: 0.8s; }
+
+/* ========================================
+   LOADING STATES
+   ======================================== */
+
+.nouveautes-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  margin: var(--spacing-xl) 0;
+}
+
+.nouveautes-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--bg-tertiary);
+  border-top: 3px solid var(--primary-red);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

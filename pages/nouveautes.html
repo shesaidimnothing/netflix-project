@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveautés - StreamFlix</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/nouveautes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <div class="nav__brand">
+                <a href="home.html">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="StreamFlix" class="nav__logo">
+                </a>
+            </div>
+            
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="home.html#home" class="nav__link">Accueil</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="home.html#series" class="nav__link">Séries</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="home.html#movies" class="nav__link">Films</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="nouveautes.html" class="nav__link active">Nouveautés</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="ma-liste.html" class="nav__link">Ma Liste</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav__actions">
+                <div class="theme-switcher">
+                    <button class="theme-btn" data-theme="dark" title="Thème sombre">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                        </svg>
+                    </button>
+                    <button class="theme-btn" data-theme="light" title="Thème clair">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414 1.414-1.414 1.414-1.414-1.414 1.414-1.414zm-12.728 0l-1.414 1.414-1.414-1.414L1.414 17.95l1.414 1.414zM23 11v2h-3v-2h3zM4 11v2H1v-2h3zm15.364-6.364l-1.414 1.414-1.414-1.414 1.414-1.414 1.414 1.414z"/>
+                        </svg>
+                    </button>
+                    <button class="theme-btn" data-theme="cinema" title="Thème cinéma">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 4l2 4h-7l-2-4h7zM4 4l2 4H4l-2-4h2zm16 16l-2-4h-7l2 4h7zM4 20l-2-4h2l2 4H4z"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="search-container">
+                    <button class="search-btn" id="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="profile-dropdown">
+                    <button class="profile-btn">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Profile" class="profile-img">
+                    </button>
+                </div>
+
+                <button class="nav__toggle" id="nav-toggle">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section Nouveautés -->
+    <section class="nouveautes-hero">
+        <div class="container">
+            <div class="nouveautes-hero__content">
+                <h1 class="nouveautes-hero__title">Nouveautés</h1>
+                <p class="nouveautes-hero__subtitle">Découvrez les derniers films et séries ajoutés sur StreamFlix</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="nouveautes-main">
+        <div class="container">
+            <!-- Nouveautés de la semaine -->
+            <section class="nouveautes-section">
+                <h2 class="section__title">Cette semaine</h2>
+                <div class="movie-grid" data-category="this-week">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Nouveautés du mois -->
+            <section class="nouveautes-section">
+                <h2 class="section__title">Ce mois</h2>
+                <div class="movie-grid" data-category="this-month">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Nouveautés Netflix -->
+            <section class="nouveautes-section">
+                <h2 class="section__title">Nouveautés Netflix</h2>
+                <div class="movie-grid" data-category="netflix-originals">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Nouveautés par genre -->
+            <section class="nouveautes-section">
+                <h2 class="section__title">Nouveautés Action</h2>
+                <div class="movie-grid" data-category="action-new">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </section>
+
+            <section class="nouveautes-section">
+                <h2 class="section__title">Nouveautés Comédie</h2>
+                <div class="movie-grid" data-category="comedy-new">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </section>
+
+            <section class="nouveautes-section">
+                <h2 class="section__title">Nouveautés Drame</h2>
+                <div class="movie-grid" data-category="drama-new">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="StreamFlix" class="footer__logo">
+                </div>
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h4>StreamFlix</h4>
+                        <ul>
+                            <li><a href="#">À propos</a></li>
+                            <li><a href="#">Carrières</a></li>
+                            <li><a href="#">Presse</a></li>
+                            <li><a href="#">Investisseurs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Centre d'aide</a></li>
+                            <li><a href="#">Compte</a></li>
+                            <li><a href="#">Carte cadeau</a></li>
+                            <li><a href="#">Préférences de cookies</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Légal</h4>
+                        <ul>
+                            <li><a href="#">Conditions d'utilisation</a></li>
+                            <li><a href="#">Confidentialité</a></li>
+                            <li><a href="#">Informations légales</a></li>
+                            <li><a href="#">Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2024 StreamFlix. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/api-config.js"></script>
+    <script src="../js/tmdb-service.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/nouveautes.js"></script>
+</body>
+</html>

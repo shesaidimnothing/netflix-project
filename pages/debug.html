@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug TMDB - StreamFlix</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #141414;
+            color: #ffffff;
+        }
+        .debug-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #222;
+        }
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .warning { color: #ff9800; }
+        .info { color: #2196F3; }
+        button {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #f40612; }
+        .log {
+            background: #000;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Debug TMDB API</h1>
+    
+    <div class="debug-section">
+        <h2>🎬 Tests API TMDB</h2>
+        <button onclick="runDebugTests()">Lancer les tests</button>
+        <button onclick="clearLog()">Effacer le log</button>
+        <div id="log" class="log">Cliquez sur "Lancer les tests" pour commencer...</div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>📊 Informations</h2>
+        <div id="info">
+            <p><strong>URL actuelle:</strong> <span id="current-url"></span></p>
+            <p><strong>Scripts chargés:</strong> <span id="scripts-loaded"></span></p>
+            <p><strong>TMDB_API disponible:</strong> <span id="tmdb-api-status"></span></p>
+            <p><strong>tmdbService disponible:</strong> <span id="tmdb-service-status"></span></p>
+        </div>
+    </div>
+
+    <script src="../js/api-config.js"></script>
+    <script src="../js/tmdb-service.js"></script>
+    <script src="../js/debug-tmdb.js"></script>
+    <script>
+        // ========================================
+        // FONCTIONS DE DEBUG
+        // ========================================
+        
+        function log(message, type = 'info') {
+            const logElement = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : type === 'success' ? 'success' : type === 'warning' ? 'warning' : 'info';
+            logElement.innerHTML += `<span class="${className}">[${timestamp}] ${message}</span>\n`;
+            logElement.scrollTop = logElement.scrollHeight;
+        }
+        
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+        
+        function updateInfo() {
+            document.getElementById('current-url').textContent = window.location.href;
+            
+            const scripts = document.querySelectorAll('script[src]');
+            const scriptNames = Array.from(scripts).map(s => s.src.split('/').pop()).join(', ');
+            document.getElementById('scripts-loaded').textContent = scriptNames;
+            
+            document.getElementById('tmdb-api-status').textContent = typeof TMDB_API !== 'undefined' ? '✅ Oui' : '❌ Non';
+            document.getElementById('tmdb-service-status').textContent = typeof tmdbService !== 'undefined' ? '✅ Oui' : '❌ Non';
+        }
+        
+        async function runDebugTests() {
+            clearLog();
+            log('🚀 Début des tests de debug...', 'info');
+            
+            // Mettre à jour les informations
+            updateInfo();
+            
+            // Vérifier la disponibilité des services
+            if (typeof TMDB_API === 'undefined') {
+                log('❌ TMDB_API n\'est pas disponible', 'error');
+                return;
+            }
+            
+            if (typeof tmdbService === 'undefined') {
+                log('❌ tmdbService n\'est pas disponible', 'error');
+                return;
+            }
+            
+            log('✅ Services TMDB disponibles', 'success');
+            
+            // Test de configuration
+            log('🔍 Test de la configuration...', 'info');
+            const config = TMDB_API.API_CONFIG;
+            log(`📋 API Key: ${config.API_KEY.substring(0, 8)}...`, 'info');
+            log(`🌐 Base URL: ${config.BASE_URL}`, 'info');
+            log(`🖼️ Image Base URL: ${config.IMAGE_BASE_URL}`, 'info');
+            
+            // Test de requête directe
+            log('🌐 Test de requête directe...', 'info');
+            try {
+                const testUrl = TMDB_API.buildApiUrl('/movie/popular', { page: 1 });
+                log(`🔗 URL de test: ${testUrl}`, 'info');
+                
+                const response = await fetch(testUrl);
+                log(`📡 Réponse: ${response.status} ${response.statusText}`, response.ok ? 'success' : 'error');
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`📦 Données reçues: ${data.results ? data.results.length : 0} films`, 'success');
+                    
+                    if (data.results && data.results.length > 0) {
+                        const firstMovie = data.results[0];
+                        const imageUrl = TMDB_API.buildImageUrl(firstMovie.poster_path, 'medium', 'poster');
+                        log(`🎭 Premier film: ${firstMovie.title}`, 'success');
+                        log(`🖼️ Image: ${imageUrl}`, 'success');
+                    }
+                } else {
+                    const errorText = await response.text();
+                    log(`❌ Erreur: ${errorText}`, 'error');
+                }
+            } catch (error) {
+                log(`❌ Erreur de requête: ${error.message}`, 'error');
+            }
+            
+            // Test du service
+            log('🎬 Test du service TMDB...', 'info');
+            try {
+                const movies = await tmdbService.getPopularMovies(1);
+                log(`✅ Films populaires: ${movies.length} films chargés`, 'success');
+                
+                if (movies.length > 0) {
+                    const firstMovie = movies[0];
+                    log(`🎭 Premier film: ${firstMovie.title}`, 'success');
+                    log(`🖼️ Image: ${firstMovie.image}`, 'success');
+                    log(`📝 Description: ${firstMovie.description.substring(0, 100)}...`, 'info');
+                }
+            } catch (error) {
+                log(`❌ Erreur du service: ${error.message}`, 'error');
+            }
+            
+            // Test des statistiques de cache
+            const cacheStats = tmdbService.getCacheStats();
+            log(`📊 Cache: ${cacheStats.size} éléments, Chargement: ${cacheStats.isLoading ? 'Oui' : 'Non'}`, 'info');
+            
+            log('🏁 Tests terminés!', 'success');
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            updateInfo();
+            log('Page de debug chargée', 'info');
+        });
+    </script>
+</body>
+</html>

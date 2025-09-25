@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Détails du Film/Série</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/movie-detail.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <div class="nav__brand">
+                <a href="home.html">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="StreamFlix" class="nav__logo">
+                </a>
+            </div>
+            
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="home.html#home" class="nav__link">Accueil</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="home.html#series" class="nav__link">Séries</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="home.html#movies" class="nav__link">Films</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="nouveautes.html" class="nav__link">Nouveautés</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="ma-liste.html" class="nav__link">Ma Liste</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav__actions">
+                <div class="theme-switcher">
+                    <button class="theme-btn" data-theme="dark" title="Thème sombre">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                        </svg>
+                    </button>
+                    <button class="theme-btn" data-theme="light" title="Thème clair">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414 1.414-1.414 1.414-1.414-1.414 1.414-1.414zm-12.728 0l-1.414 1.414-1.414-1.414L1.414 17.95l1.414 1.414zM23 11v2h-3v-2h3zM4 11v2H1v-2h3zm15.364-6.364l-1.414 1.414-1.414-1.414 1.414-1.414 1.414 1.414z"/>
+                        </svg>
+                    </button>
+                    <button class="theme-btn" data-theme="cinema" title="Thème cinéma">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 4l2 4h-7l-2-4h7zM4 4l2 4H4l-2-4h2zm16 16l-2-4h-7l2 4h7zM4 20l-2-4h2l2 4H4z"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="search-container">
+                    <button class="search-btn" id="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="profile-dropdown">
+                    <button class="profile-btn">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Profile" class="profile-img">
+                    </button>
+                </div>
+
+                <button class="nav__toggle" id="nav-toggle">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Movie Detail Hero Section -->
+    <section class="movie-hero" id="movie-hero">
+        <div class="movie-hero__background">
+            <div class="movie-hero__image-container">
+                <img id="hero-image" src="" alt="Movie Hero" class="movie-hero__image">
+                <div class="movie-hero__overlay"></div>
+            </div>
+        </div>
+        
+        <div class="movie-hero__content">
+            <div class="container">
+                <div class="movie-hero__info">
+                    <div class="movie-hero__meta">
+                        <span id="netflix-original" class="netflix-original">NETFLIX ORIGINAL</span>
+                        <span id="maturity-rating" class="maturity-rating">16+</span>
+                        <span id="year" class="year">2023</span>
+                        <span id="duration" class="duration">2h 30min</span>
+                    </div>
+                    
+                    <h1 id="movie-title" class="movie-hero__title">Titre du Film</h1>
+                    
+                    <div class="movie-hero__genres" id="genres">
+                        <span class="genre-tag">Action</span>
+                        <span class="genre-tag">Drame</span>
+                        <span class="genre-tag">Thriller</span>
+                    </div>
+                    
+                    <p id="movie-description" class="movie-hero__description">
+                        Description du film qui apparaît ici avec tous les détails importants.
+                    </p>
+                    
+                    <div class="movie-hero__actions">
+                        <button class="btn btn--primary btn--large" id="play-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            Ép. suivant
+                        </button>
+                        <button class="btn btn--secondary btn--large" id="add-to-list-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                            </svg>
+                        </button>
+                        <button class="btn btn--secondary btn--large" id="like-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
+                            </svg>
+                        </button>
+                        <button class="btn btn--secondary btn--large" id="sound-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movie Details Section -->
+    <main class="movie-details">
+        <div class="container">
+            <!-- Cast & Crew -->
+            <section class="details-section">
+                <h2 class="details-section__title">Cast & Réalisation</h2>
+                <div class="cast-crew">
+                    <div class="cast-crew__item">
+                        <h3>Réalisateur</h3>
+                        <p id="director">Nom du réalisateur</p>
+                    </div>
+                    <div class="cast-crew__item">
+                        <h3>Acteurs principaux</h3>
+                        <p id="cast">Liste des acteurs</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Synopsis -->
+            <section class="details-section">
+                <h2 class="details-section__title">Synopsis</h2>
+                <p id="synopsis" class="synopsis">
+                    Synopsis détaillé du film ou de la série qui donne plus d'informations sur l'intrigue et les personnages.
+                </p>
+            </section>
+
+            <!-- Technical Details -->
+            <section class="details-section">
+                <h2 class="details-section__title">Détails techniques</h2>
+                <div class="technical-details">
+                    <div class="technical-details__item">
+                        <span class="label">Note</span>
+                        <div class="rating-display">
+                            <span id="rating" class="rating-value">8.5</span>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="technical-details__item">
+                        <span class="label">Durée</span>
+                        <span id="duration-detail" class="value">2h 30min</span>
+                    </div>
+                    <div class="technical-details__item">
+                        <span class="label">Langues</span>
+                        <span id="languages" class="value">Français, Anglais</span>
+                    </div>
+                    <div class="technical-details__item">
+                        <span class="label">Classification</span>
+                        <span id="maturity-detail" class="value">16+</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Episodes Section (for series) -->
+            <section class="details-section episodes-section" id="episodes-section" style="display: none;">
+                <div class="episodes-header">
+                    <h2 class="details-section__title">Épisodes</h2>
+                    <div class="season-selector">
+                        <select id="season-select" class="season-select">
+                            <option value="1">Saison 1</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="episodes-list" id="episodes-list">
+                    <!-- Épisodes générés dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Similar Content -->
+            <section class="details-section">
+                <h2 class="details-section__title">Contenu similaire</h2>
+                <div class="similar-content" id="similar-content">
+                    <!-- Contenu similaire généré dynamiquement -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="StreamFlix" class="footer__logo">
+                </div>
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h4>StreamFlix</h4>
+                        <ul>
+                            <li><a href="#">À propos</a></li>
+                            <li><a href="#">Carrières</a></li>
+                            <li><a href="#">Presse</a></li>
+                            <li><a href="#">Investisseurs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Centre d'aide</a></li>
+                            <li><a href="#">Compte</a></li>
+                            <li><a href="#">Carte cadeau</a></li>
+                            <li><a href="#">Préférences de cookies</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Légal</h4>
+                        <ul>
+                            <li><a href="#">Conditions d'utilisation</a></li>
+                            <li><a href="#">Confidentialité</a></li>
+                            <li><a href="#">Informations légales</a></li>
+                            <li><a href="#">Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2024 StreamFlix. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/api-config.js"></script>
+    <script src="../js/tmdb-service.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/movie-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Plateforme de Streaming</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/netflix-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <div class="nav__brand">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="StreamFlix" class="nav__logo">
+            </div>
+            
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="#home" class="nav__link active">Accueil</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#series" class="nav__link">Séries</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#movies" class="nav__link">Films</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="nouveautes.html" class="nav__link">Nouveautés</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="ma-liste.html" class="nav__link">Ma Liste</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav__actions">
+                <div class="theme-switcher">
+                    <button class="theme-btn" data-theme="dark" title="Thème sombre">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                        </svg>
+                    </button>
+                    <button class="theme-btn" data-theme="light" title="Thème clair">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414 1.414-1.414 1.414-1.414-1.414 1.414-1.414zm-12.728 0l-1.414 1.414-1.414-1.414L1.414 17.95l1.414 1.414zM23 11v2h-3v-2h3zM4 11v2H1v-2h3zm15.364-6.364l-1.414 1.414-1.414-1.414 1.414-1.414 1.414 1.414z"/>
+                        </svg>
+                    </button>
+                    <button class="theme-btn" data-theme="cinema" title="Thème cinéma">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 4l2 4h-7l-2-4h7zM4 4l2 4H4l-2-4h2zm16 16l-2-4h-7l2 4h7zM4 20l-2-4h2l2 4H4z"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="search-container">
+                    <button class="search-btn" id="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                    <div class="search-bar" id="search-bar">
+                        <input type="text" placeholder="Rechercher des films, séries..." class="search-input" id="search-input">
+                        <button class="search-clear" id="search-clear" style="display: none;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="profile-dropdown">
+                    <button class="profile-btn">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Profile" class="profile-img">
+                    </button>
+                </div>
+
+                <button class="nav__toggle" id="nav-toggle">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero__background">
+            <div class="hero__video-container">
+                <video class="hero__video" autoplay muted loop preload="auto">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                </video>
+                <div class="hero__overlay"></div>
+                <!-- Overlay Stranger Things style -->
+                <div class="hero__stranger-overlay"></div>
+            </div>
+        </div>
+        
+        <div class="hero__content">
+            <div class="hero__info">
+                <h1 class="hero__title">Big Buck Bunny</h1>
+                <p class="hero__description">
+                    Big Buck Bunny est un court métrage d'animation 3D créé par le Blender Institute. 
+                    L'histoire suit les aventures de Big Buck Bunny, un lapin géant et adorable, 
+                    dans un monde coloré et fantaisiste où il rencontre des créatures amusantes et 
+                    surmonte des défis avec courage et détermination.
+                </p>
+                <div class="hero__actions">
+                    <button class="btn btn--primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        Lecture
+                    </button>
+                    <button class="btn btn--secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        Ma Liste
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Results Section -->
+    <section class="search-results" id="search-results" style="display: none;">
+        <div class="container">
+            <div class="search-results__header">
+                <h2 class="search-results__title">Résultats de recherche</h2>
+                <div class="search-results__count" id="search-count"></div>
+            </div>
+            <div class="search-results__content">
+                <div class="search-results__tabs">
+                    <button class="search-tab active" data-tab="all">Tout</button>
+                    <button class="search-tab" data-tab="movies">Films</button>
+                    <button class="search-tab" data-tab="series">Séries</button>
+                </div>
+                <div class="search-results__grid" id="search-results-grid">
+                    <!-- Search results will be populated here -->
+                </div>
+                <div class="search-results__loading" id="search-loading" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>Recherche en cours...</p>
+                </div>
+                <div class="search-results__empty" id="search-empty" style="display: none;">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <h3>Aucun résultat trouvé</h3>
+                        <p>Essayez avec d'autres mots-clés</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main" id="main-content">
+        <!-- Continue Watching -->
+        <section class="section" id="continue-watching">
+            <div class="container">
+                <h2 class="section__title">Reprendre avec le profil de Ok I pull up</h2>
+                <div class="movie-row" data-category="continue-watching">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Top 10 -->
+        <section class="section" id="top10">
+            <div class="container">
+                <h2 class="section__title">TOP 10 en France aujourd'hui</h2>
+                <div class="movie-row" data-category="top10">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Animation -->
+        <section class="section" id="animation">
+            <div class="container">
+                <h2 class="section__title">Animation</h2>
+                <div class="movie-row" data-category="animation">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Netflix Originals -->
+        <section class="section" id="netflix-originals">
+            <div class="container">
+                <h2 class="section__title">Nouveautés Netflix</h2>
+                <div class="movie-row" data-category="netflix-originals">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Now -->
+        <section class="section" id="trending">
+            <div class="container">
+                <h2 class="section__title">Tendances</h2>
+                <div class="movie-row" data-category="trending">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Movies -->
+        <section class="section" id="movies">
+            <div class="container">
+                <h2 class="section__title">Films Populaires</h2>
+                <div class="movie-row" data-category="movies">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Series -->
+        <section class="section" id="series">
+            <div class="container">
+                <h2 class="section__title">Séries Populaires</h2>
+                <div class="movie-row" data-category="series">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Action & Adventure -->
+        <section class="section" id="action">
+            <div class="container">
+                <h2 class="section__title">Action & Aventure</h2>
+                <div class="movie-row" data-category="action">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Comedy -->
+        <section class="section" id="comedy">
+            <div class="container">
+                <h2 class="section__title">Comédies</h2>
+                <div class="movie-row" data-category="comedy">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Drama -->
+        <section class="section" id="drama">
+            <div class="container">
+                <h2 class="section__title">Drames</h2>
+                <div class="movie-row" data-category="drama">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="StreamFlix" class="footer__logo">
+                </div>
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h4>StreamFlix</h4>
+                        <ul>
+                            <li><a href="#">À propos</a></li>
+                            <li><a href="#">Carrières</a></li>
+                            <li><a href="#">Presse</a></li>
+                            <li><a href="#">Investisseurs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Centre d'aide</a></li>
+                            <li><a href="#">Compte</a></li>
+                            <li><a href="#">Carte cadeau</a></li>
+                            <li><a href="#">Préférences de cookies</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Légal</h4>
+                        <ul>
+                            <li><a href="#">Conditions d'utilisation</a></li>
+                            <li><a href="#">Confidentialité</a></li>
+                            <li><a href="#">Informations légales</a></li>
+                            <li><a href="#">Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2024 StreamFlix. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/api-config.js"></script>
+    <script src="../js/tmdb-service.js"></script>
+    <script src="../js/debug-tmdb.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/netflix-script.js"></script>
+    <script src="../js/search.js"></script>
+    
+    <script>
+        // Forcer le rechargement de la vidéo Big Buck Bunny
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.querySelector('.hero__video');
+            const heroTitle = document.querySelector('.hero__title');
+            
+            if (video) {
+                // Vider le cache de la vidéo
+                video.load();
+                
+                // Forcer le rechargement
+                video.currentTime = 0;
+                video.play().catch(e => console.log('Autoplay bloqué:', e));
+                
+                console.log('🎬 Vidéo Big Buck Bunny chargée:', video.src || video.querySelector('source')?.src);
+            }
+            
+            // S'assurer que Big Buck Bunny reste affiché
+            if (heroTitle && !heroTitle.textContent.includes('Big Buck Bunny')) {
+                heroTitle.textContent = 'Big Buck Bunny';
+                const heroDescription = document.querySelector('.hero__description');
+                if (heroDescription) {
+                    heroDescription.textContent = 'Big Buck Bunny est un court métrage d\'animation 3D créé par le Blender Institute. L\'histoire suit les aventures de Big Buck Bunny, un lapin géant et adorable, dans un monde coloré et fantaisiste où il rencontre des créatures amusantes et surmonte des défis avec courage et détermination.';
+                }
+                console.log('🎬 Big Buck Bunny restauré dans le hero');
+            }
+        });
+    </script>
+</body>
+</html>

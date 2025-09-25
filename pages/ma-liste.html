@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Liste - StreamFlix</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/ma-liste.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <div class="nav__brand">
+                <a href="home.html">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="StreamFlix" class="nav__logo">
+                </a>
+            </div>
+            
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="home.html#home" class="nav__link">Accueil</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="home.html#series" class="nav__link">Séries</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="home.html#movies" class="nav__link">Films</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="nouveautes.html" class="nav__link">Nouveautés</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="ma-liste.html" class="nav__link active">Ma Liste</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav__actions">
+                <div class="theme-switcher">
+                    <button class="theme-btn" data-theme="dark" title="Thème sombre">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                        </svg>
+                    </button>
+                    <button class="theme-btn" data-theme="light" title="Thème clair">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414 1.414-1.414 1.414-1.414-1.414 1.414-1.414zm-12.728 0l-1.414 1.414-1.414-1.414L1.414 17.95l1.414 1.414zM23 11v2h-3v-2h3zM4 11v2H1v-2h3zm15.364-6.364l-1.414 1.414-1.414-1.414 1.414-1.414 1.414 1.414z"/>
+                        </svg>
+                    </button>
+                    <button class="theme-btn" data-theme="cinema" title="Thème cinéma">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 4l2 4h-7l-2-4h7zM4 4l2 4H4l-2-4h2zm16 16l-2-4h-7l2 4h7zM4 20l-2-4h2l2 4H4z"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="search-container">
+                    <button class="search-btn" id="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="profile-dropdown">
+                    <button class="profile-btn">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Profile" class="profile-img">
+                    </button>
+                </div>
+
+                <button class="nav__toggle" id="nav-toggle">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section Ma Liste -->
+    <section class="ma-liste-hero">
+        <div class="container">
+            <div class="ma-liste-hero__content">
+                <h1 class="ma-liste-hero__title">Ma Liste</h1>
+                <p class="ma-liste-hero__subtitle">Vos films et séries sauvegardés</p>
+                <div class="ma-liste-stats">
+                    <span class="stat-item">
+                        <span class="stat-number" id="total-items">0</span>
+                        <span class="stat-label">éléments</span>
+                    </span>
+                    <span class="stat-item">
+                        <span class="stat-number" id="total-movies">0</span>
+                        <span class="stat-label">films</span>
+                    </span>
+                    <span class="stat-item">
+                        <span class="stat-number" id="total-series">0</span>
+                        <span class="stat-label">séries</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="ma-liste-main">
+        <div class="container">
+            <!-- Filtres et tri -->
+            <div class="ma-liste-controls">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="movies">Films</button>
+                    <button class="filter-btn" data-filter="series">Séries</button>
+                    <button class="filter-btn" data-filter="recent">Récents</button>
+                </div>
+                
+                <div class="sort-controls">
+                    <select id="sort-select" class="sort-select">
+                        <option value="recent">Plus récents</option>
+                        <option value="oldest">Plus anciens</option>
+                        <option value="title">Titre A-Z</option>
+                        <option value="rating">Note</option>
+                        <option value="year">Année</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Liste vide -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <div class="empty-state__icon">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+                <h2 class="empty-state__title">Votre liste est vide</h2>
+                <p class="empty-state__description">
+                    Ajoutez des films et séries à votre liste en cliquant sur le bouton "+" 
+                    ou en visitant nos pages de contenu.
+                </p>
+                <div class="empty-state__actions">
+                    <a href="index.html" class="btn btn--primary">Découvrir du contenu</a>
+                    <a href="nouveautes.html" class="btn btn--secondary">Voir les nouveautés</a>
+                </div>
+            </div>
+
+            <!-- Grille de contenu -->
+            <div class="ma-liste-grid" id="ma-liste-grid">
+                <!-- Contenu généré dynamiquement -->
+            </div>
+
+            <!-- Actions en lot -->
+            <div class="bulk-actions" id="bulk-actions" style="display: none;">
+                <div class="bulk-actions__content">
+                    <span class="bulk-actions__count">
+                        <span id="selected-count">0</span> éléments sélectionnés
+                    </span>
+                    <div class="bulk-actions__buttons">
+                        <button class="btn btn--secondary btn--small" id="select-all-btn">
+                            Tout sélectionner
+                        </button>
+                        <button class="btn btn--secondary btn--small" id="deselect-all-btn">
+                            Tout désélectionner
+                        </button>
+                        <button class="btn btn--danger btn--small" id="remove-selected-btn">
+                            Supprimer sélectionnés
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="StreamFlix" class="footer__logo">
+                </div>
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h4>StreamFlix</h4>
+                        <ul>
+                            <li><a href="#">À propos</a></li>
+                            <li><a href="#">Carrières</a></li>
+                            <li><a href="#">Presse</a></li>
+                            <li><a href="#">Investisseurs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Centre d'aide</a></li>
+                            <li><a href="#">Compte</a></li>
+                            <li><a href="#">Carte cadeau</a></li>
+                            <li><a href="#">Préférences de cookies</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Légal</h4>
+                        <ul>
+                            <li><a href="#">Conditions d'utilisation</a></li>
+                            <li><a href="#">Confidentialité</a></li>
+                            <li><a href="#">Informations légales</a></li>
+                            <li><a href="#">Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2024 StreamFlix. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/api-config.js"></script>
+    <script src="../js/tmdb-service.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/ma-liste.js"></script>
+</body>
+</html>

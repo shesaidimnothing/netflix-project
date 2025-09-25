@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test TMDB API - StreamFlix</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+        }
+        
+        .test-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .test-card {
+            background: var(--bg-primary);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .test-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .test-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .test-card-info {
+            padding: 15px;
+        }
+        
+        .test-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .test-card p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+        }
+        
+        .error {
+            color: var(--error-color);
+            background: rgba(244, 67, 54, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .success {
+            color: var(--success-color);
+            background: rgba(76, 175, 80, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Test de l'API TMDB</h1>
+        <p>Cette page teste l'intégration de l'API The Movie Database pour récupérer les images et données des films.</p>
+        
+        <div class="test-section">
+            <h2>🎬 Films Populaires</h2>
+            <div id="popular-movies" class="loading">Chargement des films populaires...</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>📺 Séries Populaires</h2>
+            <div id="popular-tv" class="loading">Chargement des séries populaires...</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔥 Films Tendance</h2>
+            <div id="trending-movies" class="loading">Chargement des films tendance...</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🎭 Netflix Originals</h2>
+            <div id="netflix-originals" class="loading">Chargement des Netflix Originals...</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>📊 Statistiques du Cache</h2>
+            <div id="cache-stats" class="loading">Chargement des statistiques...</div>
+        </div>
+    </div>
+
+    <script src="../js/api-config.js"></script>
+    <script src="../js/tmdb-service.js"></script>
+    <script>
+        // ========================================
+        // TEST DE L'API TMDB
+        // ========================================
+        
+        async function testTMDBAPI() {
+            console.log('🧪 Début des tests TMDB API');
+            
+            try {
+                // Test des films populaires
+                await testPopularMovies();
+                
+                // Test des séries populaires
+                await testPopularTVShows();
+                
+                // Test des films tendance
+                await testTrendingMovies();
+                
+                // Test des Netflix Originals
+                await testNetflixOriginals();
+                
+                // Afficher les statistiques du cache
+                displayCacheStats();
+                
+                console.log('✅ Tous les tests terminés');
+                
+            } catch (error) {
+                console.error('❌ Erreur lors des tests:', error);
+                showError('Erreur lors des tests de l\'API TMDB');
+            }
+        }
+        
+        async function testPopularMovies() {
+            try {
+                const movies = await tmdbService.getPopularMovies(1);
+                displayResults('popular-movies', movies, 'Films populaires chargés avec succès');
+            } catch (error) {
+                showError('popular-movies', 'Erreur lors du chargement des films populaires');
+            }
+        }
+        
+        async function testPopularTVShows() {
+            try {
+                const tvShows = await tmdbService.getPopularTVShows(1);
+                displayResults('popular-tv', tvShows, 'Séries populaires chargées avec succès');
+            } catch (error) {
+                showError('popular-tv', 'Erreur lors du chargement des séries populaires');
+            }
+        }
+        
+        async function testTrendingMovies() {
+            try {
+                const movies = await tmdbService.getTrendingMovies('week');
+                displayResults('trending-movies', movies, 'Films tendance chargés avec succès');
+            } catch (error) {
+                showError('trending-movies', 'Erreur lors du chargement des films tendance');
+            }
+        }
+        
+        async function testNetflixOriginals() {
+            try {
+                const movies = await tmdbService.getNetflixOriginals(1);
+                displayResults('netflix-originals', movies, 'Netflix Originals chargés avec succès');
+            } catch (error) {
+                showError('netflix-originals', 'Erreur lors du chargement des Netflix Originals');
+            }
+        }
+        
+        function displayResults(containerId, items, successMessage) {
+            const container = document.getElementById(containerId);
+            
+            if (!items || items.length === 0) {
+                container.innerHTML = '<div class="error">Aucun résultat trouvé</div>';
+                return;
+            }
+            
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success';
+            successDiv.textContent = successMessage;
+            
+            const resultsDiv = document.createElement('div');
+            resultsDiv.className = 'test-results';
+            
+            items.slice(0, 10).forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'test-card';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" loading="lazy">
+                    <div class="test-card-info">
+                        <h3>${item.title}</h3>
+                        <p><strong>Année:</strong> ${item.year || 'N/A'}</p>
+                        <p><strong>Note:</strong> ${item.rating || 'N/A'}</p>
+                        <p><strong>Genres:</strong> ${(item.genre || []).join(', ') || 'N/A'}</p>
+                        <p><strong>Type:</strong> ${item.category === 'movies' ? 'Film' : 'Série'}</p>
+                    </div>
+                `;
+                resultsDiv.appendChild(card);
+            });
+            
+            container.innerHTML = '';
+            container.appendChild(successDiv);
+            container.appendChild(resultsDiv);
+        }
+        
+        function showError(containerId, message) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="error">${message}</div>`;
+        }
+        
+        function displayCacheStats() {
+            const container = document.getElementById('cache-stats');
+            const stats = tmdbService.getCacheStats();
+            
+            container.innerHTML = `
+                <div class="success">Statistiques du cache chargées</div>
+                <div style="margin-top: 15px;">
+                    <p><strong>Taille du cache:</strong> ${stats.size} éléments</p>
+                    <p><strong>En cours de chargement:</strong> ${stats.isLoading ? 'Oui' : 'Non'}</p>
+                    <p><strong>Clés en cache:</strong> ${stats.keys.join(', ')}</p>
+                </div>
+            `;
+        }
+        
+        // Démarrer les tests au chargement de la page
+        document.addEventListener('DOMContentLoaded', testTMDBAPI);
+    </script>
+</body>
+</html>
